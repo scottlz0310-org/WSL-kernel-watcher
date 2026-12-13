@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- リリース前の実デスクトップのランブックを、実装とは別のセッションで実行する条件を廃止した。合否は、これまでどおり UIA の値、ログ、隔離の検査などの証跡で決め、`runbook-guard` がテストしたコミットと結果を検査する。結果の形式から `executor.implementerSession` を削除した。
+
 ## [0.30.2] - 2026-12-13
 
 更新や削除でアプリが終了せず、約 30 秒後に強制終了される不具合を修正しました。

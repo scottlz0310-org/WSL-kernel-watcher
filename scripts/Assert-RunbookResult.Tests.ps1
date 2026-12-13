@@ -36,7 +36,7 @@ BeforeAll {
             schemaVersion = 1
             version = '1.1.0'
             testedCommit = $script:Tested
-            executor = @{ agent = 'claude-code'; implementerSession = $false }
+            executor = @{ agent = 'claude-code' }
             scenarios = $Scenarios
         }
         foreach ($key in $Override.Keys) { $result[$key] = $Override[$key] }
@@ -91,8 +91,6 @@ Describe 'Assert-RunbookResult' {
         @{ Case = 'schemaVersion'; Override = @{ schemaVersion = 2 }; Message = '*schemaVersion*' }
         @{ Case = 'version の不一致'; Override = @{ version = '1.0.9' }; Message = '*version（1.0.9）*' }
         @{ Case = '短い SHA'; Override = @{ testedCommit = 'abc1234' }; Message = '*40 桁*' }
-        @{ Case = '実装セッションでの実行'; Override = @{ executor = @{ agent = 'claude-code'; implementerSession = $true } }; Message = '*別のセッション*' }
-        @{ Case = 'executor の欠落'; Override = @{ executor = $null }; Message = '*別のセッション*' }
     ) {
         Set-Result @((New-Entry 'isolated-launch'), (New-Entry 'review-event-flow')) -Override $Override
 

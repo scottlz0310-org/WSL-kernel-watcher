@@ -8,9 +8,8 @@ Claude Code 以外のエージェント（Codex / Antigravity など）も、こ
 
 1. **合否は機械的な証跡で決める。** UIA の値、ログ、観測ファイル（dummy launcher / subscriber の JSONL）で判定する。スクリーンショットは補助にとどめ、証跡の無い成功は失敗として扱う
 2. **実環境を汚さない。** データディレクトリ・gateway・subscriber・launcher はすべて run ディレクトリに閉じ込める。本番の gateway・queue・PR・資格情報には書き込まない。後始末で漏れを検査する
-3. **自己検証をしない。** 対象リリースを実装したセッションとは別のセッションで実行する。結果の `executor.implementerSession` は `false` でなければならない
-4. **要素は AutomationId で特定する。** 表示文言に頼らない
-5. **人の操作が要る step は明記する。** 無人化は目指さない
+3. **要素は AutomationId で特定する。** 表示文言に頼らない
+4. **人の操作が要る step は明記する。** 無人化は目指さない
 
 ## 準備
 
@@ -89,7 +88,7 @@ Claude Code 以外のエージェント（Codex / Antigravity など）も、こ
   "testedCommit": "<40 桁の SHA。Start-RunbookEnvironment.ps1 の commit>",
   "productVersion": "0.15.0+<SHA>",
   "executedAt": "2026-09-27T05:00:00Z",
-  "executor": { "agent": "claude-code", "model": "<モデル名>", "implementerSession": false },
+  "executor": { "agent": "claude-code", "model": "<モデル名>" },
   "environment": { "os": "Windows 11 Pro 10.0.26200", "notes": "" },
   "scenarios": [
     {
