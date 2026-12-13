@@ -42,7 +42,6 @@ Describe '準備ブランチ削除後のランブック再検証' {
             $tested = Invoke-FixtureGit rev-parse HEAD
             @{
                 schemaVersion = 1; version = '1.1.0'; testedCommit = $(if ($Missing) { '0' * 40 } else { $tested })
-                executor = @{ implementerSession = $false }
                 scenarios = @(@{ id = 'fixture'; result = 'pass'; evidence = @(@{ kind = 'log'; summary = '隔離 fixture の成功' }) })
             } | ConvertTo-Json -Depth 6 | Set-Content "$runbook/results/v1.1.0.json"
             Invoke-FixtureGit add . | Out-Null

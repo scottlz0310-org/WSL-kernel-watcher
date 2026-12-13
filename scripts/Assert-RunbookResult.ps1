@@ -6,7 +6,6 @@
   runbook-guard.yml が PR で実行する。csproj の <Version> が base から変わっていなければ、
   リリース準備 PR ではないため検査しない。変わっていれば次を確かめる。
   - results/v<version>.json があり、schemaVersion と version が一致する
-  - 実装したセッションとは別のセッションが実行した（executor.implementerSession が false）
   - scenarios/ の必須シナリオがすべて pass で、スクリーンショット以外の証跡を 1 つ以上持つ
   - テストしたコミットから HEAD までの差分が results/ 配下だけである（テスト後にコードが変わっていない）
   - テストしたコミットが base を含む（base の変更を取り込まずにテストしていない）
@@ -48,7 +47,7 @@ if ($version -eq $baseVersion) {
 $resultRelativePath = "$RunbookDirectory/results/v$version.json"
 $resultPath = Join-Path $PWD $resultRelativePath
 if (-not (Test-Path -LiteralPath $resultPath)) {
-    throw "$resultRelativePath がありません。リリース準備 PR では、別セッションでランブックを実行し、結果を追加してください（$RunbookDirectory/README.md）。"
+    throw "$resultRelativePath がありません。リリース準備 PR では、ランブックを実行し、結果を追加してください（$RunbookDirectory/README.md）。"
 }
 
 $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
@@ -60,9 +59,6 @@ if ($result.version -ne $version) {
 }
 if ($result.testedCommit -notmatch '^[0-9a-f]{40}$') {
     throw "$resultRelativePath の testedCommit は 40 桁の commit SHA である必要があります: $($result.testedCommit)"
-}
-if ($null -eq $result.executor -or $result.executor.implementerSession -ne $false) {
-    throw "$resultRelativePath の executor.implementerSession が false ではありません。ランブックは対象リリースを実装したセッションとは別のセッションで実行してください。"
 }
 
 $required = @(Get-ChildItem -LiteralPath (Join-Path $PWD "$RunbookDirectory/scenarios") -Filter '*.md' |

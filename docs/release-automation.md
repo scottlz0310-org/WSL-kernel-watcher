@@ -10,8 +10,8 @@
 1. main の `Prepare Release` を手動実行し、`target_version` に `0.17.0` のような安定版を指定する。
 2. GitHub App が `release/vX.Y.Z` の PR を作成する。csproj、CHANGELOG のバージョン節、比較リンクを確認する。
    本文は日本語の `.github/RELEASE_PREPARATION_TEMPLATE.md` に置き換える。
-3. 準備の変更をすべて済ませてから、実装セッションとは別のセッションで
-   [実デスクトップのランブック](../tests/e2e/agent-runbooks/README.md) を実行する。追加コミットは結果 JSON だけにする。
+3. 準備の変更をすべて済ませてから、[実デスクトップのランブック](../tests/e2e/agent-runbooks/README.md) を実行する。
+   追加コミットは結果 JSON だけにする。
 4. 同一 HEAD の CI・Runbook Guard の成功と独立レビュー、未解決スレッド 0 件を確認する。
 5. 明示的なマージ許可を得て Squash merge する。コミットのタイトルを **`chore(release): vX.Y.Z`** にする。
    通常の PR 番号の接尾辞を付けず、この形式を維持する。

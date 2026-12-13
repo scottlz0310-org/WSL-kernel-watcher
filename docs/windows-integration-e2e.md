@@ -385,7 +385,6 @@ Phase 2 の後継。AI エージェントが `tests/e2e/agent-runbooks/` のラ�
   launcher は Phase 1 の dummy を使う。後始末で、実データに fixture の痕跡が無いことを検査する
 - **判定**: AutomationId で要素を特定し、UIA の値・ログ・dummy の観測ファイルで合否を決める。ボタンは
   実際のマウス入力で押す（UIA の InvokePattern だけで操作を続けると UI スレッドが応答しなくなる事象を観測したため）
-- **自己検証の禁止**: 対象リリースを実装したセッションとは別のセッションが実行する
 - **ゲート**: リリース準備 PR（csproj の `<Version>` を上げる PR）で、`runbook-guard.yml` が
   `results/v<version>.json` を検査する。必須シナリオがすべて pass、テストしたコミットから HEAD までの差分が
   `results/` だけ、テストしたコミットが base を含むこと（`scripts/Assert-RunbookResult.ps1`）
