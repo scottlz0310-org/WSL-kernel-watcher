@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.2] - 2026-12-13
+
 ### Added
 
 - 更新や削除でアプリが終了しない事象（#621）の証跡を残すようにした。UI のメッセージループを抜けたことをログに記録し、終了の要求から 5 秒たってもプロセスが残っている場合は、`logs/dumps` にダンプを保存する（最大 2 件。認証情報を含みうるため、共有しないこと）。
@@ -829,7 +831,8 @@ v0.6.0 から引き続き未修正です。次回以降で対応します。
 - 開発用ツールセットの Python プロジェクト名を `squirrel-notifier-devtools` に変更
 - トレイ通知のイベント発生時、レビュー URL 開くボタンを（今回のスコープ外のため）一旦削除
 
-[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.1...HEAD
+[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.2...HEAD
+[0.30.2]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.28.0...v0.29.0
