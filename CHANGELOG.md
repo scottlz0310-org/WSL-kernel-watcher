@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.3] - 2026-12-13
+
+アプリの機能の追加や変更はありません。
+0.30.2 で修正した、更新や削除でアプリが終了しない不具合は、0.30.2 から次の版への更新で反映されます。この版が、その最初の版です。
+
 ### Changed
 
 - リリース前の実デスクトップのランブックを、実装とは別のセッションで実行する条件を廃止した。合否は、これまでどおり UIA の値、ログ、隔離の検査などの証跡で決め、`runbook-guard` がテストしたコミットと結果を検査する。結果の形式から `executor.implementerSession` を削除した。
@@ -838,7 +843,8 @@ v0.6.0 から引き続き未修正です。次回以降で対応します。
 - 開発用ツールセットの Python プロジェクト名を `squirrel-notifier-devtools` に変更
 - トレイ通知のイベント発生時、レビュー URL 開くボタンを（今回のスコープ外のため）一旦削除
 
-[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.2...HEAD
+[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.3...HEAD
+[0.30.3]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.2...v0.30.3
 [0.30.2]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.29.0...v0.30.0

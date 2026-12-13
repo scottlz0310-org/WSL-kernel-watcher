@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "version": "0.30.3",
+  "testedCommit": "db3ea1207a9cfa6d0b061ba6e42d24aee5c672fe",
+  "productVersion": "0.30.3+db3ea1207a9cfa6d0b061ba6e42d24aee5c672fe",
+  "executedAt": "2026-12-13T12:42:09Z",
+  "executor": { "agent": "claude-code", "model": "Claude Sonnet 5.5" },
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "notes": "準備 PR #646 を作成したセッションが実行した。常駐の v0.30.2 MSIX 版は起動したまま、メインの作業ツリー（release/v0.30.3、クリーン）でビルドした成果物を使った。実行時間は Start-RunbookEnvironment.ps1 の startedAt から Stop-RunbookEnvironment.ps1 の stoppedAt まで。証跡は %TEMP%\\squirrel-notifier-runbook 内の各 run ディレクトリからの相対パス。"
+  },
+  "scenarios": [
+    {
+      "id": "isolated-launch",
+      "result": "pass",
+      "attempts": 1,
+      "durationSeconds": 12,
+      "evidence": [
+        {
+          "kind": "uia",
+          "path": "evidence/uia.jsonl",
+          "summary": "StopButton isEnabled=true、StatusText=Subscribed.、Maximize windowState=Maximized（20261213-213951-isolated-launch）。"
+        },
+        {
+          "kind": "log",
+          "path": "data/logs/winui3.log",
+          "summary": "テスト用 PID 8028 は run.appPath の exe。常駐 v0.30.2 MSIX 版の PID 27156 は別プロセスで稼働を継続。隔離データに settings.json（2077 バイト）と logs/winui3.log（444 バイト）があった。"
+        },
+        {
+          "kind": "isolation",
+          "path": "evidence/isolation.json",
+          "summary": "isolated=true、realSettingsUnchanged=true、findings=[]、leftoverProcessesStopped=[]。"
+        }
+      ],
+      "flaky": []
+    },
+    {
+      "id": "review-event-flow",
+      "result": "pass",
+      "attempts": 1,
+      "durationSeconds": 23,
+      "evidence": [
+        {
+          "kind": "uia",
+          "path": "evidence/uia.jsonl",
+          "summary": "TitleText=opened: fixture-owner/fixture-repository#307。ReviewEventList に #309、#308、#307 の 3 件。Maximize の後に #307 の LaunchReviewerButton を Click し、「reviewer 実行完了（結果未確認）」を確認（20261213-214040-review-event-flow）。"
+        },
+        {
+          "kind": "observation",
+          "path": "observations/launcher.jsonl",
+          "summary": "arguments=[review, fixture-owner/fixture-repository#307, opened]、exitCode=0、workingDirectory=data\\launcher-workspace\\reviewer\\fixture-owner\\fixture-repository\\307。"
+        },
+        {
+          "kind": "log",
+          "path": "data/logs/winui3.log",
+          "summary": "Review process finished. ExitCode=0（31 行目）と [Cycle] fixture-owner/fixture-repository #307 ラウンド 1 の reviewer 実行が終了しました（32 行目）。"
+        },
+        {
+          "kind": "isolation",
+          "path": "evidence/isolation.json",
+          "summary": "isolated=true、realSettingsUnchanged=true、findings=[]、leftoverProcessesStopped=[]。"
+        }
+      ],
+      "flaky": []
+    },
+    {
+      "id": "register-while-stopped",
+      "result": "pass",
+      "attempts": 1,
+      "durationSeconds": 29,
+      "evidence": [
+        {
+          "kind": "uia",
+          "path": "evidence/uia.jsonl",
+          "summary": "Maximize の後に StopButton を Click し、StartButton が有効。PrReferenceBox の入力と EnqueueReviewButton の Click の後、確認ダイアログの PrimaryButton を Click し、StopButton が再び有効（20261213-214140-register-while-stopped）。"
+        },
+        {
+          "kind": "observation",
+          "path": "observations/subscriber.jsonl",
+          "summary": "mode=call は 1 件。--tool enqueue_review、--url は run.gatewayUrl（http://127.0.0.1:61671/）と一致。--args は owner=fixture-owner、repo=fixture-repository、prNumber=320、reason=opened、exitCode=0。"
+        },
+        {
+          "kind": "log",
+          "path": "data/logs/winui3.log",
+          "summary": "State: Running（24 行目）、Enqueuing review: fixture-owner/fixture-repository#320 (reason=opened)（26 行目）、enqueue_review call finished. ExitCode=0（27 行目）の順。"
+        },
+        {
+          "kind": "isolation",
+          "path": "evidence/isolation.json",
+          "summary": "isolated=true、realSettingsUnchanged=true、findings=[]、leftoverProcessesStopped=[]。"
+        }
+      ],
+      "flaky": []
+    }
+  ]
+}
