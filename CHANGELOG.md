@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CI の Codecov アップロードの認証を、`CODECOV_TOKEN` から OIDC（`use_oidc: true`）に切り替えました。
+
 ## [0.30.3] - 2026-12-13
 
 アプリの機能の追加や変更はありません。

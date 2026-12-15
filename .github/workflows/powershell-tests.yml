@@ -58,6 +58,9 @@ permissions:
 jobs:
   pester:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -92,5 +95,5 @@ jobs:
           files: ./coverage-pester.xml
           disable_search: true
           fail_ci_if_error: true
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           flags: powershell
