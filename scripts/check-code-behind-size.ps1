@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   XAML code-behind（*.xaml.cs）の行数が上限を超えていないか検証する（#263）。
 .DESCRIPTION
@@ -38,7 +38,8 @@ $limits = [ordered]@{
     # #569 の適用中の通知と表示、処理中イベントの引き継ぎの配線を反映。文言と判断は Helpers / Services 側に配置している。
     # #588 の Auto-Pause の確認ダイアログ本文の組み立てを Helpers へ移し、行数が減った。
     # #607 の終了の通知の購読・監視対象・破棄の配線を反映。受け取りと判定は Services 側に配置している。
-    "winui3/SquirrelNotifier.WinUI3/MainWindow.xaml.cs"              = 1563
+    # #647 のレビューイベント削除（自動クリーンナップ・手動閉じる）時のポップアップ自動クローズ配線を反映。状態追跡と判定は ReviewNotificationCoordinator 側に配置している。
+    "winui3/SquirrelNotifier.WinUI3/MainWindow.xaml.cs"              = 1567
     # #305 の resume 失敗メッセージを既存 InfoBar に表示する配線を反映。
     # #476・#477 の UI 配線と #478 の起動設定テキスト・tooltipの4行の配線を反映。
     # #588 の Auto-Pause InfoBar の対象選択と文言の組み立てを Helpers へ移し、行数が減った。
