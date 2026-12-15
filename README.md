@@ -249,7 +249,7 @@ resource-bridge-cli --login  --url <Gateway URL>
 - Lefthook Gitフックの設定（コミット時・プッシュ時のチェック）
 - NuGetパッケージの復元
 
-事前に PowerShell 7（`pwsh`）と [Lefthook](https://github.com/evilmartians/lefthook)（例: `winget install evilmartians.lefthook`）をインストールしてください。Lefthook がない場合、スクリプトは停止します。
+事前に PowerShell 7（`pwsh`）と [Lefthook](https://github.com/evilmartians/lefthook)（版は `mise.toml`。`mise install` で入れ、`mise activate` で有効化するか、`mise exec -- pwsh -File .\scripts\setup-dev.ps1` で実行）を用意してください。Lefthook がない場合、スクリプトは停止します。
 
 ### Lefthook Gitフック
 

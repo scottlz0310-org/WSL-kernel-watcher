@@ -39,10 +39,10 @@ if (-not $SkipHooks) {
         Write-Host "ERROR: Lefthook is not installed." -ForegroundColor Red
         Write-Host "Lefthook is required for running Git hooks under our standard quality toolchain." -ForegroundColor Red
         Write-Host ""
-        Write-Host "Please install Lefthook using one of the following methods:" -ForegroundColor Cyan
-        Write-Host "  • winget: winget install evilmartians.lefthook" -ForegroundColor Cyan
-        Write-Host "  • scoop:  scoop install lefthook" -ForegroundColor Cyan
-        Write-Host "  • npm:    npm install -g @evilmartians/lefthook" -ForegroundColor Cyan
+        Write-Host "Please install Lefthook with mise (the version is pinned in mise.toml):" -ForegroundColor Cyan
+        Write-Host "  mise install" -ForegroundColor Cyan
+        Write-Host "Then activate mise (mise activate), or run this script as:" -ForegroundColor Cyan
+        Write-Host "  mise exec -- pwsh -File .\scripts\setup-dev.ps1" -ForegroundColor Cyan
         Write-Host ""
         Write-Host "Or, if you intentionally want to bypass hooks (not recommended for production development)," -ForegroundColor Yellow
         Write-Host "run the setup script with the -SkipHooks parameter:" -ForegroundColor Yellow
