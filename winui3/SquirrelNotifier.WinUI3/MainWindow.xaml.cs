@@ -304,6 +304,7 @@ internal sealed partial class MainWindow : Window
         _trayAppearance = new TrayAppearanceCoordinator(_trayIconService.UpdateIcon, _trayIconService.UpdateTooltip);
         _reviewNotificationCoordinator = new ReviewNotificationCoordinator(
             ShowReviewPopup,
+            _trayIconService.CloseReviewPopup,
             ShowReviewBalloon,
             _loggingService.WriteAsync);
         _notificationService.ReviewEventReceived += OnReviewEventReceived;
@@ -1060,6 +1061,7 @@ internal sealed partial class MainWindow : Window
             if (_reviewEventCollectionCoordinator.Remove(reviewEvent))
             {
                 _reviewEventCleanupCoordinator.Untrack(reviewEvent.EventId);
+                _reviewNotificationCoordinator.CloseIfDisplaying(reviewEvent.EventId);
             }
         }
     }
@@ -1072,6 +1074,8 @@ internal sealed partial class MainWindow : Window
                 {
                     _reviewEventCollectionCoordinator.RemoveByEventId(eventId);
                 }
+
+                _reviewNotificationCoordinator.CloseIfDisplaying(e.EventIds);
             }))
         {
             _ = _loggingService.WriteAsync("レビューイベントの自動削除結果を UI へ反映できませんでした。");
@@ -1099,7 +1103,7 @@ internal sealed partial class MainWindow : Window
 
     private void OnTrayPopupOpenPrRequested(object? sender, Models.ReviewEvent reviewEvent)
     {
-        _trayIconService.CloseReviewPopup();
+        _reviewNotificationCoordinator.ClosePopup();
         if (Helpers.UrlValidator.IsSafeGitHubUrl(
             reviewEvent.PrUrl,
             reviewEvent.Repository,
@@ -1111,20 +1115,20 @@ internal sealed partial class MainWindow : Window
 
     private async void OnTrayPopupLaunchReviewRequested(object? sender, Models.ReviewEvent reviewEvent)
     {
-        _trayIconService.CloseReviewPopup();
+        _reviewNotificationCoordinator.ClosePopup();
         ShowWindowFromTray();
         await ExecuteReviewAsync(reviewEvent, Models.LauncherRole.Reviewer);
     }
 
     private void OnTrayPopupOpenAppRequested(object? sender, EventArgs e)
     {
-        _trayIconService.CloseReviewPopup();
+        _reviewNotificationCoordinator.ClosePopup();
         ShowWindowFromTray();
     }
 
     private void OnTrayPopupDismissRequested(object? sender, EventArgs e)
     {
-        _trayIconService.CloseReviewPopup();
+        _reviewNotificationCoordinator.ClosePopup();
     }
 
     private async void OnLaunchReviewerClick(SplitButton sender, SplitButtonClickEventArgs args)

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - CI の Codecov アップロードの認証を、`CODECOV_TOKEN` から OIDC（`use_oidc: true`）に切り替えました。
+- PR のマージ・クローズによる `Recent review events` の自動クリーンナップ、または一覧からの手動削除（閉じる）でイベントが削除された際、対応するレビュー通知のトレイポップアップが表示中であれば自動的に閉じるようにした（[#647](https://github.com/scottlz0310/squirrel-notifier/issues/647)）。
 
 ## [0.30.3] - 2026-12-13
 
