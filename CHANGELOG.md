@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.4] - 2026-12-15
+
 ### Changed
 
 - CI の Codecov アップロードの認証を、`CODECOV_TOKEN` から OIDC（`use_oidc: true`）に切り替えました。
@@ -848,7 +850,8 @@ v0.6.0 から引き続き未修正です。次回以降で対応します。
 - 開発用ツールセットの Python プロジェクト名を `squirrel-notifier-devtools` に変更
 - トレイ通知のイベント発生時、レビュー URL 開くボタンを（今回のスコープ外のため）一旦削除
 
-[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.3...HEAD
+[Unreleased]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.4...HEAD
+[0.30.4]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.3...v0.30.4
 [0.30.3]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.2...v0.30.3
 [0.30.2]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/scottlz0310/squirrel-notifier/compare/v0.30.0...v0.30.1
