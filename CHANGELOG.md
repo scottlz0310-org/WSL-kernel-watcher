@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- lefthook の版を `mise.toml` で固定した（これまで、ローカルの導入手順は版を指定していなかった）。開発の準備に `mise install` が必要になる（`mise activate` で有効化するか、コマンドに `mise exec --` を付ける）。CI は lefthook を使わないため変更なし。
+
 ## [0.30.4] - 2026-12-15
 
 ### Changed
