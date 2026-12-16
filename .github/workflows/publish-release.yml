@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: タイトルと安定版の一致を確認
         shell: pwsh
         env:
@@ -35,11 +35,11 @@ jobs:
     if: needs.draft.outputs.release_state == 'draft'
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.draft.outputs.target_sha }}
           fetch-depth: 0
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
       - name: WiX 7 を用意
@@ -50,7 +50,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ needs.draft.outputs.tag_name }}
         run: ./scripts/Build-ReleasePackage.ps1 -Version $env:RELEASE_TAG.Substring(1) -OutputDirectory ./release-output
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: release-unsigned-x64
           path: |
@@ -68,7 +68,7 @@ jobs:
       contents: read
       checks: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.draft.outputs.target_sha }}
           fetch-depth: 0
@@ -90,10 +90,10 @@ jobs:
     runs-on: windows-2025
     environment: msix-signing
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.draft.outputs.target_sha }}
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-unsigned-x64
           path: release-output
@@ -104,7 +104,7 @@ jobs:
           RELEASE_REPOSITORY: ${{ github.repository }}
           RELEASE_TAG: ${{ needs.draft.outputs.tag_name }}
         run: ./scripts/Complete-ReleasePackage.ps1 -Directory ./release-output -Version $env:RELEASE_TAG.Substring(1) -Repository $env:RELEASE_REPOSITORY
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: release-payload-x64
           path: |
@@ -125,11 +125,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.draft.outputs.target_sha }}
           fetch-depth: 0
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-payload-x64
           path: release-output
@@ -152,7 +152,7 @@ jobs:
       # draft は push access を持つ資格情報で取得する必要がある。検証スクリプトは読み取りだけを行う。
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.draft.outputs.target_sha }}
           fetch-depth: 0
