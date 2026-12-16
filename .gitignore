@@ -104,11 +104,6 @@ $RECYCLE.BIN/
 *.zip
 .cache/
 .dmypy.json
-.env.development.local
-.env.local
-.env.production.local
-.env.test
-.env.test.local
 .eslintcache
 .grunt
 .lock-wscript
@@ -172,7 +167,6 @@ vendor/
 *.rej
 .docker/
 .dockerignore
-.env.*.local
 .git-credential-cache/**
 .git-credential-store/**
 .git-credentials
@@ -242,3 +236,7 @@ release-notes.md
 
 # 署名の秘密鍵はリポジトリに置かない
 *.pfx
+
+# 環境変数（テンプレートだけ追跡する）
+.env.*
+!.env.example
