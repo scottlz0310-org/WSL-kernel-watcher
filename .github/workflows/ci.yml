@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -45,7 +45,7 @@ jobs:
       # lint で同じ大容量 cache を並行保存する重複処理を避ける。
       - name: Save NuGet cache
         if: success() && steps.setup_dotnet.outputs.nuget-cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.nuget/packages
           key: ${{ steps.setup_dotnet.outputs.nuget-cache-key }}
@@ -120,7 +120,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup .NET
         uses: ./.github/actions/dotnet-setup
@@ -132,7 +132,7 @@ jobs:
 
       - name: Upload versions
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-headless-versions-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e/headless/**/versions.json
@@ -141,7 +141,7 @@ jobs:
 
       - name: Upload failure artifacts
         if: ${{ always() && steps.headless_e2e.outcome == 'failure' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-headless-failure-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e/headless
@@ -156,7 +156,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup .NET
         uses: ./.github/actions/dotnet-setup
@@ -168,7 +168,7 @@ jobs:
 
       - name: Upload versions
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-distribution-versions-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e-distribution/headless/**/versions.json
@@ -177,7 +177,7 @@ jobs:
 
       - name: Upload MSI upgrade evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-msi-upgrade-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -188,7 +188,7 @@ jobs:
 
       - name: Upload failure artifacts
         if: ${{ always() && steps.distribution_e2e.outcome == 'failure' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-distribution-failure-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e-distribution/headless
@@ -203,7 +203,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup .NET
         uses: ./.github/actions/dotnet-setup
@@ -215,7 +215,7 @@ jobs:
 
       - name: Upload versions
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-msix-versions-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e-msix/headless/**/versions.json
@@ -224,7 +224,7 @@ jobs:
 
       - name: Upload MSIX evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-msix-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -236,7 +236,7 @@ jobs:
 
       - name: Upload failure artifacts
         if: ${{ always() && steps.msix_e2e.outcome == 'failure' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-msix-failure-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/e2e-msix/headless
@@ -248,7 +248,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup .NET
         uses: ./.github/actions/dotnet-setup
@@ -276,7 +276,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Report CI durations
         shell: pwsh

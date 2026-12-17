@@ -63,7 +63,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       # Cobertura 形式のカバレッジ出力は Pester 5.6.0 以降
       - name: Ensure Pester 5.6+

@@ -37,7 +37,7 @@ jobs:
       EXPERIMENT_MODE: ${{ matrix.packages }}
     steps:
       - name: Checkout fixed source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ env.SOURCE_SHA }}
 
@@ -57,12 +57,12 @@ jobs:
 
       - name: Setup without package cache
         if: matrix.packages == 'empty'
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: csharp
           build-mode: manual
@@ -82,7 +82,7 @@ jobs:
         run: dotnet build winui3/SquirrelNotifier.WinUI3.sln --configuration Release --no-restore /p:Platform=x64 /p:IncludeWindowsSdkBuildTools=false
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           output: ${{ runner.temp }}/experiment-sarif
           upload: never
@@ -146,7 +146,7 @@ jobs:
           Copy-Item -LiteralPath "$env:RUNNER_TEMP/experiment-codeql/csharp/src.zip" -Destination $output
 
       - name: Upload measurements
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: nuget-experiment-${{ matrix.sample }}-${{ matrix.packages }}
           path: ${{ runner.temp }}/experiment-results
